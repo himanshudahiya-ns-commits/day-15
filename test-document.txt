@@ -1,0 +1,69 @@
+Document Q&A System - Test Document
+
+This is a test document for the Document Q&A system.
+
+Docker Compose Setup
+====================
+Our system uses Docker Compose to orchestrate multiple services:
+- PostgreSQL database for full-text search
+- Redis for job queue management
+- Nginx as a reverse proxy
+- FastAPI backend for document processing
+- React frontend for the user interface
+
+PostgreSQL Full-Text Search
+============================
+We leverage PostgreSQL's powerful full-text search capabilities:
+- tsvector for indexing
+- ts_rank for relevance scoring
+- ts_headline for snippet generation with highlighting
+- GIN indexes for fast search performance
+
+Document Processing
+===================
+The system supports multiple document formats:
+1. PDF files using pdfplumber and PyMuPDF
+2. DOCX files using python-docx
+3. Plain text files with automatic encoding detection
+
+Error Handling
+==============
+Robust error handling ensures system reliability:
+- Retry logic for failed operations
+- Detailed error messages for debugging
+- Graceful degradation when services are unavailable
+
+Performance Optimization
+========================
+Several techniques improve system performance:
+- Asynchronous document processing with Celery workers
+- Connection pooling for database operations
+- Rate limiting to prevent API abuse
+- Caching strategies for frequently accessed data
+
+Security Considerations
+=======================
+Important security measures:
+- Input validation and sanitization
+- File type verification
+- Size limits on uploads
+- CORS configuration
+- Environment variable management
+
+Deployment Guide
+================
+To deploy the system in production:
+1. Configure environment variables
+2. Set up SSL certificates for HTTPS
+3. Configure firewall rules
+4. Set up monitoring and logging
+5. Implement backup strategies
+6. Scale workers based on load
+
+Troubleshooting
+===============
+Common issues and solutions:
+- If documents get stuck in parsing, check worker logs
+- For slow search queries, verify GIN indexes are created
+- Connection issues may require checking network configuration
+- Memory issues can be resolved by adjusting container limits
